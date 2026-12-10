@@ -1,56 +1,61 @@
 # Quant Terminal Implementation Roadmap
 
-## Stage 0 — Repository foundation
-- [x] Initialize project README.
+## Phase A — Product and architecture design
+- [x] Initialize repository and README.
 - [x] Record CVLRE Rev 4.2 research specification.
-- [x] Define system architecture and independent-engine principle.
-- [x] Define common engine output contract.
-- [x] Establish candidate engine registry.
+- [x] Define independent-engine architecture.
+- [x] Define engine output contract and registry.
 - [x] Define common evaluation protocol.
+- [x] Define product requirements and terminal screens.
+- [x] Design market data platform and database entities.
+- [x] Design backend modules, API groups, and engine runtime lifecycle.
+- [x] Specify desktop and mobile terminal UI.
+- [x] Define source repository audit and selection process.
+- [x] Define security, operations, and release boundaries.
+- [x] Define formula and parameter version governance.
 
-## Stage 1 — Repository-by-repository audit
-- [ ] Audit CYT source, formulas, dependencies, tests, and runtime status.
-- [ ] Audit WhaleGlass source, formulas, event definitions, and track record reproducibility.
-- [ ] Audit GT source implementation against documented formulas.
-- [ ] Audit remaining candidate repositories and discover specialist engines.
-- [ ] Record findings with exact source commit references.
+## Phase B — Source repository audit and detailed implementation design
+- [ ] Inspect CYT source tree and map formulas, dependencies, data contracts, and runtime.
+- [ ] Inspect WhaleGlass source tree and map event definitions, formulas, and track-record logic.
+- [ ] Inspect GT source tree and verify implementation against documented formulas.
+- [ ] Inspect Pool, Pumo, and remaining candidate repositories.
+- [ ] Produce source-to-engine mapping and duplicate/complement matrix.
+- [ ] Freeze technology choices and integration mode based on audit findings.
 
-## Stage 2 — Data foundation
-- [ ] Define canonical instrument identity and venue mapping.
-- [ ] Implement Binance historical and real-time connectors.
-- [ ] Add Bybit and OKX after schema and rate-limit review.
-- [ ] Normalize candles, trades, order-book events, OI, funding, mark/index, and liquidation observations.
-- [ ] Persist raw events and reproducible snapshots.
-- [ ] Add data health, freshness, gap, and coverage reporting.
+## Phase C — Core implementation
+- [ ] Build backend skeleton and configuration.
+- [ ] Build database migrations and repositories.
+- [ ] Build instrument registry and venue symbol mapping.
+- [ ] Build data connector framework and Binance connectors.
+- [ ] Add Bybit and OKX connectors.
+- [ ] Build normalization, snapshotting, and data-health services.
+- [ ] Build engine registry, adapter interface, and isolated worker runtime.
+- [ ] Add engine adapters one repository at a time.
+- [ ] Build analysis synthesis and independent risk-veto interface.
+- [ ] Build frontend terminal screens and live updates.
 
-## Stage 3 — Engine adapter framework
-- [ ] Implement engine registry and invocation interface.
-- [ ] Add isolated adapters one repository at a time.
-- [ ] Preserve native output and source provenance.
-- [ ] Add timeout, retry, stale-input, and error states.
-- [ ] Add deterministic replay fixtures.
+## Phase D — Research and operations implementation
+- [ ] Build formula registry and immutable version records.
+- [ ] Build run history, logs, and observability.
+- [ ] Build historical replay framework.
+- [ ] Build walk-forward evaluation and baseline metrics.
+- [ ] Build ablation and per-regime scorecards.
+- [ ] Build paper-observation mode without order-write credentials.
 
-## Stage 4 — Evaluation laboratory
-- [ ] Implement walk-forward runner.
-- [ ] Add per-task metrics and baseline comparisons.
-- [ ] Add ablation and per-regime analysis.
-- [ ] Persist immutable predictions and evaluation runs.
-- [ ] Build evidence-based engine scorecards.
+## Phase E — Final validation (intentionally last)
+- [ ] Unit and integration tests.
+- [ ] Data connector gap, stale-feed, rate-limit, and reconnect tests.
+- [ ] Deterministic engine replay tests.
+- [ ] Historical walk-forward and out-of-sample evaluation.
+- [ ] Probability calibration and reliability review.
+- [ ] Fees, funding, spread, slippage, and fill-model sensitivity.
+- [ ] Cross-engine ablation and incremental contribution analysis.
+- [ ] Live read-only paper observation.
+- [ ] Security, backup/restore, load, and failure-mode review.
+- [ ] Versioned go/no-go decision per engine and whole terminal.
 
-## Stage 5 — Analysis workstation
-- [ ] Market overview and symbol/timeframe controls.
-- [ ] Independent engine matrix.
-- [ ] Native formula and input detail panels.
-- [ ] Cross-engine agreement/conflict analysis.
-- [ ] Probability calibration and evaluation panels.
-- [ ] Risk veto and data-health panels.
-- [ ] Historical replay.
-
-## Stage 6 — Paper validation
-- [ ] Run approved adapters against live data in read-only mode.
-- [ ] Record latency, missing data, engine failures, and result stability.
-- [ ] Compare live observations with historical evaluation.
-- [ ] Approve engine versions individually.
+## Execution policy
+The user requested design and construction first, with testing at the final stage. No accuracy claims, engine rankings, or production-readiness claims are made before Phase E is complete.
 
 ## Scope guard
-Do not activate live exchange order execution. Do not claim model accuracy until the evaluation protocol is completed and documented.
+No live exchange order execution or exchange order-write credentials in the initial release.
