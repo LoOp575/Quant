@@ -1,50 +1,44 @@
 # Quant Terminal
 
-A unified research workstation that represents and compares independent quantitative engines from the LoOp575 ecosystem.
+A unified crypto research workstation representing independent quantitative engines across the LoOp575 repositories.
 
 ## Core principle
 
-Each source repository remains an independent engine. Quant Terminal does not merge, rewrite, or silently replace its formulas. It connects to each engine through an explicit adapter, preserves provenance, and compares their outputs for deeper coin analysis.
+CYT, WhaleGlass, GT, CVLRE, and future engines run independently with their own formulas and parameters. Quant supplies common market context, invokes engines through adapters, preserves native outputs, and compares their evidence. It does not silently merge or rewrite formulas.
 
-## Planned engine registry
+## Product scope
 
-| Engine | Primary research domain | Integration status |
-|---|---|---|
-| CYT | Fokker-Planck, probability, Neuron calibration | Research / audit |
-| WhaleGlass | Whale flow, order flow, pump detection | Research / audit |
-| GT | Liquidity pressure, liquidation magnet, Monte Carlo, EV | Research / audit |
-| CVLRE | Funding dislocation, order-book microstructure, risk governance | Specification recorded; not implemented or validated |
+- Historical and real-time market analysis.
+- Multi-venue coverage, with Binance primary and Bybit/OKX as secondary sources.
+- Independent engine matrix and formula inspection.
+- Cross-engine agreement, disagreement, and data-quality analysis.
+- Transparent LONG / SHORT / WAIT / INSUFFICIENT_DATA synthesis.
+- Historical replay, walk-forward evaluation, and paper observation in the final validation phase.
+- Read-only initial scope; no live order execution.
 
-The registry is provisional. No engine is ranked by predictive accuracy until it passes common out-of-sample evaluation.
+## Documentation map
 
-## Architecture
+### Product
+- [Product requirements](docs/product/PRODUCT-REQUIREMENTS.md)
+- [Terminal UI specification](docs/product/TERMINAL-UI-SPECIFICATION.md)
 
-- **Market Data Center:** historical and real-time multi-venue data with source, timestamp, sequence, and quality metadata.
-- **Independent Engines:** each engine calculates using its own formulas and parameters.
-- **Adapters:** translate requests and outputs without changing engine mathematics.
-- **Analysis Layer:** compares direction, probability, horizon, confidence, conflicts, and data quality.
-- **Evaluation Lab:** reproducible walk-forward and paper-trading evaluation.
-- **Risk Layer:** independent veto rules; predictive confidence cannot override a hard risk veto.
-
-## Required output contract
-
-Every engine result should include engine/formula identifiers and versions, source repository/commit, symbol, venue, market type, timeframe, horizon, reproducible input snapshot, native output, data quality, timestamp, latency, and warnings.
-
-A heuristic score must never be labelled as a calibrated probability.
-
-## Evaluation policy
-
-Engines are compared on identical symbols, horizons, periods, and cost assumptions. Use time-ordered walk-forward/out-of-sample tests, avoid leakage, and include fees, spread, funding, and slippage. Use Brier score/calibration for valid probabilities, precision/recall for event detection, and net expectancy, profit factor, and maximum drawdown for strategy evaluation.
-
-## Documentation
-
+### Architecture
 - [System architecture](docs/architecture/QUANT-TERMINAL-ARCHITECTURE.md)
+- [Data platform and database](docs/architecture/DATA-PLATFORM-AND-DATABASE.md)
+- [Backend and API design](docs/architecture/BACKEND-AND-API-DESIGN.md)
+- [Formula and engine version governance](docs/architecture/FORMULA-VERSION-GOVERNANCE.md)
 - [Engine output contract](docs/contracts/ENGINE-OUTPUT-CONTRACT.md)
+
+### Engines and research
 - [Engine registry](engines/ENGINE-REGISTRY.md)
+- [CVLRE Rev 4.2 specification](docs/research/CVLRE-REV-4.2.md)
+- [Source repository audit plan](docs/research/SOURCE-REPOSITORY-AUDIT-PLAN.md)
+
+### Evaluation and operations
 - [Common evaluation protocol](evaluation/COMMON-EVALUATION-PROTOCOL.md)
+- [Security and operations](docs/operations/SECURITY-AND-OPERATIONS.md)
 - [Implementation roadmap](docs/roadmap/IMPLEMENTATION-ROADMAP.md)
-- [CVLRE Rev 4.2 research specification](docs/research/CVLRE-REV-4.2.md)
 
-## Current stage
+## Current status
 
-Research and repository architecture. Source engines have not yet been connected. No live order execution is enabled. No predictive accuracy claim is made at this stage.
+The product, architecture, data, API, UI, engine contract, evaluation, governance, and roadmap designs are documented. Source repositories still require code-level audit before adapter implementation. Accuracy testing is deliberately reserved for the final validation phase. No engine is currently certified as accurate, and no live exchange order execution is enabled.
