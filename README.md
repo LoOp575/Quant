@@ -28,23 +28,23 @@ The registry is provisional. No engine is ranked by predictive accuracy until it
 
 ## Required output contract
 
-Every engine result should include:
-
-- engine and formula identifiers, version, and source repository/commit;
-- symbol, venue, market type, timeframe, and prediction horizon;
-- input snapshot or reproducible input reference;
-- output value, direction, and probability only when calibrated;
-- calculation timestamp, latency, and data-quality status;
-- warnings, missing inputs, and parameter version.
+Every engine result should include engine/formula identifiers and versions, source repository/commit, symbol, venue, market type, timeframe, horizon, reproducible input snapshot, native output, data quality, timestamp, latency, and warnings.
 
 A heuristic score must never be labelled as a calibrated probability.
 
 ## Evaluation policy
 
-Engines are compared on identical symbols, horizons, periods, and cost assumptions. Use time-ordered walk-forward / out-of-sample tests, avoid leakage, and include fees, spread, and slippage. Report metrics appropriate to each task, including Brier score and calibration for probabilities, precision/recall for event detection, and net expectancy, profit factor, and maximum drawdown for strategies.
+Engines are compared on identical symbols, horizons, periods, and cost assumptions. Use time-ordered walk-forward/out-of-sample tests, avoid leakage, and include fees, spread, funding, and slippage. Use Brier score/calibration for valid probabilities, precision/recall for event detection, and net expectancy, profit factor, and maximum drawdown for strategy evaluation.
+
+## Documentation
+
+- [System architecture](docs/architecture/QUANT-TERMINAL-ARCHITECTURE.md)
+- [Engine output contract](docs/contracts/ENGINE-OUTPUT-CONTRACT.md)
+- [Engine registry](engines/ENGINE-REGISTRY.md)
+- [Common evaluation protocol](evaluation/COMMON-EVALUATION-PROTOCOL.md)
+- [Implementation roadmap](docs/roadmap/IMPLEMENTATION-ROADMAP.md)
+- [CVLRE Rev 4.2 research specification](docs/research/CVLRE-REV-4.2.md)
 
 ## Current stage
 
-Research and repository architecture. No live order execution is enabled. No predictive accuracy claim is made at this stage.
-
-See [CVLRE Rev 4.2 research specification](docs/research/CVLRE-REV-4.2.md).
+Research and repository architecture. Source engines have not yet been connected. No live order execution is enabled. No predictive accuracy claim is made at this stage.
